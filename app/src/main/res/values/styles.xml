@@ -1,0 +1,4 @@
+<resources>
+    <style name="Trans" parent="@android:style/Theme.Translucent.NoTitleBar" />
+    <color name="ic_bg">#006EFF</color>
+</resources>
