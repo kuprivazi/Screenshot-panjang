@@ -109,23 +109,17 @@ class CaptureService : Service() {
         return null
     }
 
-    private fun toast(s: String) {
-        ui.post { Toast.makeText(this, s, Toast.LENGTH_LONG).show() }
-    }
+    private fun toast(s: String) { ui.post { Toast.makeText(this, s, Toast.LENGTH_LONG).show() } }
 
     private fun save(bm: Bitmap) {
-        val bytes = Enc.fit(bm, P.targetBytes(this))
-        val cv = ContentValues().apply {
-            put(MediaStore.Images.Media.DISPLAY_NAME, "SS_" + SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date()) + ".webp")
-            put(MediaStore.Images.Media.MIME_TYPE, "image/webp")
-            put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/SnapFit")
-            put(MediaStore.Images.Media.IS_PENDING, 1)
-        }
-        val uri = contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cv) ?: return toast("Gagal menyimpan")
-        contentResolver.openOutputStream(uri)?.use { it.write(bytes) }
-        cv.clear(); cv.put(MediaStore.Images.Media.IS_PENDING, 0)
-        contentResolver.update(uri, cv, null, null)
-        toast("Tersimpan: ${bytes.size / 1000} KB")
+        try {
+            val file = java.io.File(cacheDir, "snapfit_edit_${System.currentTimeMillis()}.png")
+            java.io.FileOutputStream(file).use { bm.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            val edit = Intent(this, CropActivity::class.java)
+                .putExtra("image_path", file.absolutePath)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            startActivity(edit)
+        } catch (e: Throwable) { toast("Gagal membuka editor: " + e.javaClass.simpleName) }
     }
 
     private fun shot() {

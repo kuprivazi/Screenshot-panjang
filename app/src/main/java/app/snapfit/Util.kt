@@ -22,7 +22,7 @@ object Enc {
     @Suppress("DEPRECATION")
     private fun comp(b: Bitmap, q: Int): ByteArray {
         val o = ByteArrayOutputStream()
-        val f = if (Build.VERSION.SDK_INT >= 30) Bitmap.CompressFormat.WEBP_LOSSY else Bitmap.CompressFormat.WEBP
+        val f = if (Build.VERSION.SDK_INT >= 30) Bitmap.CompressFormat.JPEG
         b.compress(f, q, o)
         return o.toByteArray()
     }
