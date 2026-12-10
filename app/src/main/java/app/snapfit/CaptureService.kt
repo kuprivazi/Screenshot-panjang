@@ -109,7 +109,9 @@ class CaptureService : Service() {
         return null
     }
 
-    private fun toast(s: String) = ui.post { Toast.makeText(this, s, Toast.LENGTH_LONG).show() }
+    private fun toast(s: String) {
+        ui.post { Toast.makeText(this, s, Toast.LENGTH_LONG).show() }
+    }
 
     private fun save(bm: Bitmap) {
         val bytes = Enc.fit(bm, P.targetBytes(this))
