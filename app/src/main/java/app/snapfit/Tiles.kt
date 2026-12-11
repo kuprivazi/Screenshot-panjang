@@ -9,7 +9,7 @@ import android.service.quicksettings.TileService
 
 abstract class BaseTile(private val mode: String) : TileService() {
     override fun onStartListening() {
-        qsTile?.apply { state = if (CaptureService.running) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE; updateTile() }
+        qsTile?.apply { state = if ((GestureService.inst != null)) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE; updateTile() }
     }
     override fun onClick() {
         val i = Intent(this, TriggerActivity::class.java).putExtra("mode", mode).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
