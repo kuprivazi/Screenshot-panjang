@@ -1,4 +1,4 @@
 <resources>
     <string name="app_name">SnapFit</string>
-    <string name="a11y_desc">Dipakai hanya untuk menggulir layar saat screenshot panjang.</string>
+    <string name="a11y_desc">Dipakai untuk mengambil screenshot dan menggulir layar saat screenshot panjang. Tidak membaca isi layar.</string>
 </resources>
